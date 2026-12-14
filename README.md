@@ -58,7 +58,7 @@ A [Homebrew tap](https://docs.brew.sh/Taps) is a Git repository that Homebrew re
   <img src="docs/assets/section-quick-start-light.svg" alt="Quick start" width="100%">
 </picture>
 
-No cask is published yet: the first one arrives with the first release of a project that publishes here. Then:
+The `vtc` cask is in this tap, but it installs only once the first vtc release is published. Then:
 
 ```sh
 brew tap versatile-sh/tap
@@ -76,7 +76,7 @@ brew install versatile-sh/tap/<name>
 
 | Cask | Project | Installs |
 | --- | --- | --- |
-| none yet | | |
+| `vtc` | [versatile-sh/vtc](https://github.com/versatile-sh/vtc) | `vtc`, and `shinsoku` as an alias for one release |
 
 | Command | Does |
 | --- | --- |
