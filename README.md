@@ -1,5 +1,7 @@
 <p align="center">
   <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/banner-hero-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/banner-hero-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-hero-dark.svg">
     <img src="docs/assets/banner-hero-light.svg" alt="homebrew-tap: Versatile tools through brew install. One Homebrew tap for every Versatile release, written by the release itself." width="100%">
   </picture>
