@@ -43,15 +43,18 @@ A [Homebrew tap](https://docs.brew.sh/Taps) is a Git repository that Homebrew re
   <img src="docs/assets/section-how-it-works-light.svg" alt="How it works" width="100%">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagram-release-dark.svg">
-  <img src="docs/assets/diagram-release-light.svg" alt="How a cask reaches you. A project pushes a version tag. Its release workflow runs GoReleaser, which builds the archives, publishes the GitHub release and commits the cask with the archive URLs and SHA-256 checksums to Casks in this tap. brew install reads the cask, downloads the archive and checks its checksum." width="100%">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/diagram-system-phone-dark.svg">
+    <source media="(max-width: 600px)" srcset="docs/assets/diagram-system-phone-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagram-system-dark.svg">
+    <img src="docs/assets/diagram-system-light.svg" alt="How a tool reaches you. A project pushes a version tag. Its release workflow builds the archives, publishes the GitHub release and writes a formula or a cask into this tap, with the archive URLs and SHA-256 checksums. brew install reads that file, downloads the archive from the GitHub release, checks its checksum and installs the program." width="100%">
+  </picture>
+</p>
 
-1. A project pushes a version tag, such as `v1.2.3`.
-2. Its release workflow runs GoReleaser: it builds the archives and publishes the GitHub release.
-3. GoReleaser commits `Casks/<name>.rb` to this tap, with the archive URLs and their SHA-256 checksums.
-4. `brew install` reads the cask, downloads the archive for your machine, verifies the checksum and installs the binary.
+1. A project pushes a version tag, and its release workflow builds the archives and publishes the GitHub release.
+2. The release writes one file into this tap, `Formula/<name>.rb` or `Casks/<name>.rb`, with the archive URLs and their SHA-256 checksums.
+3. `brew install` reads that file, downloads the archive, verifies the checksum and installs the program.
 
 <a id="quick-start"></a>
 

@@ -71,73 +71,119 @@
   ],
   "diagrams": [
     {
-      "slug": "release",
-      "kind": "pipeline",
-      "why": "A cask reaches a user through one linear chain, from a project's tag to brew install, so a pipeline shows it.",
-      "label": "How a cask reaches you. A project pushes a version tag. Its release workflow runs GoReleaser, which builds the archives, publishes the GitHub release and commits the cask with the archive URLs and SHA-256 checksums to Casks in this tap. brew install reads the cask, downloads the archive and checks its checksum.",
-      "gap": 64,
-      "cards": [
+      "slug": "system",
+      "kind": "flow",
+      "why": "Every version reaches a user through one file in the tap.",
+      "says": [
+        "A release writes ",
+        "the recipe."
+      ],
+      "lede": "A project's release publishes its archives and writes one file into this tap. brew reads that file and accepts only the archive whose checksum it names.",
+      "label": "How a tool reaches you. A project pushes a version tag. Its release workflow builds the archives, publishes the GitHub release and writes a formula or a cask into this tap, with the archive URLs and SHA-256 checksums. brew install reads that file, downloads the archive from the GitHub release, checks its checksum and installs the program.",
+      "zones": [
         {
-          "title": "tag",
-          "sub": "project",
+          "label": "Each project, on GitHub",
           "rows": [
-            "v1.2.3",
-            [
-              "git push",
-              "muted"
-            ]
+            0,
+            0
           ]
         },
         {
-          "title": "release",
-          "sub": "GoReleaser",
+          "label": "Your machine",
           "rows": [
-            "archives",
-            "checksums",
-            [
-              "GitHub release",
-              "muted"
-            ]
-          ]
-        },
-        {
-          "title": "tap",
-          "sub": "Casks/",
-          "rows": [
-            [
-              "<name>.rb",
-              "accent"
-            ],
-            "url + sha256",
-            [
-              "one commit",
-              "muted"
-            ]
-          ]
-        },
-        {
-          "title": "brew",
-          "sub": "install",
-          "rows": [
-            "download",
-            [
-              "verify sha256",
-              "accent"
-            ],
-            "install"
+            2,
+            2
           ]
         }
       ],
-      "arrows": [
+      "rows": [
         {
-          "label": ""
+          "nodes": [
+            {
+              "id": "tag",
+              "icon": "tag",
+              "title": "Version tag",
+              "sub": "such as v1.2.3, pushed by a project",
+              "tone": "strong"
+            },
+            {
+              "id": "workflow",
+              "icon": "workflow",
+              "title": "Release workflow",
+              "sub": "builds the archives and their checksums"
+            },
+            {
+              "id": "release",
+              "icon": "package",
+              "title": "GitHub release",
+              "sub": "holds the archives to download"
+            }
+          ]
         },
         {
-          "label": "cask",
-          "accent": true
+          "bar": {
+            "id": "tap",
+            "icon": "beer",
+            "title": "versatile-sh/tap",
+            "code": true,
+            "sub": "this repository",
+            "notes": [
+              "Formula/ or Casks/",
+              "archive URL",
+              "SHA-256"
+            ]
+          }
         },
         {
-          "label": ""
+          "nodes": [
+            {
+              "id": "brew",
+              "icon": "terminal",
+              "title": "brew install",
+              "sub": "reads the file from the tap",
+              "code": true
+            },
+            {
+              "id": "verify",
+              "icon": "shield-check",
+              "title": "Checksum",
+              "sub": "downloads the archive and checks SHA-256"
+            },
+            {
+              "id": "done",
+              "icon": "circle-check",
+              "title": "Installed",
+              "sub": "the program, ready to run",
+              "tone": "accent"
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": "tag",
+          "to": "workflow"
+        },
+        {
+          "from": "workflow",
+          "to": "release"
+        },
+        {
+          "from": "release",
+          "to": "tap",
+          "label": "writes one file"
+        },
+        {
+          "from": "tap",
+          "to": "brew"
+        },
+        {
+          "from": "brew",
+          "to": "verify"
+        },
+        {
+          "from": "verify",
+          "to": "done"
         }
       ]
     }
